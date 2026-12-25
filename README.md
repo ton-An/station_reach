@@ -95,12 +95,18 @@ npm run lint
 
 ### Release builds
 
-Builds go through [EAS](https://docs.expo.dev/build/introduction/):
+A push to `production` runs [`.github/workflows/production.yml`](.github/workflows/production.yml).
+The workflow also runs by hand.
 
-```bash
-eas build -p ios
-eas build -p android
-```
+| Target | What runs |
+| --- | --- |
+| Web | Publishes `dist/` to Cloudflare Pages |
+| iOS | Starts an Xcode Cloud build and waits for it |
+
+One-time setup: the secrets `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `CLOUDFLARE_API_TOKEN`
+and `CLOUDFLARE_ACCOUNT_ID`, plus the variable `XCODE_CLOUD_WORKFLOW`. App Store Connect needs an
+Xcode Cloud workflow with scheme `StationReach` and a manual start condition. Cloudflare Pages
+needs a project `station-reach` serving station-reach.eu.
 
 ## Contributing
 
