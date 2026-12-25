@@ -1,10 +1,12 @@
-import maplibregl, { type Map as MapLibreMap } from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import { type RefObject, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { StationCallout } from '../components/station-callout';
 import { CALLOUT_ANCHOR, CALLOUT_OFFSET } from './map-config';
 import type { StationCalloutTarget } from './station-callout-target';
+
+type MapLibreMap = maplibregl.Map;
 
 /** One card for the selected stop, one for the station under the pointer. */
 const CALLOUT_SLOTS = 2;

@@ -1,9 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import maplibregl, {
-  type Map as MapLibreMap,
-  type MapMouseEvent,
-} from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTheme } from '@/core/theme/use-theme';
@@ -25,6 +22,9 @@ import {
   calloutTargetForStop,
   type StationCalloutTarget,
 } from './station-callout-target';
+
+type MapLibreMap = maplibregl.Map;
+type MapMouseEvent = maplibregl.MapMouseEvent;
 
 declare global {
   var __map: MapLibreMap | undefined;
@@ -97,7 +97,7 @@ export const MapView = memo(function MapView({
 
     if (__DEV__) globalThis.__map = instance;
 
-    instance.on('error', (event) => {
+    instance.on('error', (event: maplibregl.ErrorEvent) => {
       console.error('[map]', event.error?.message ?? event);
     });
 
@@ -170,7 +170,9 @@ export const MapView = memo(function MapView({
     <>
       <div ref={container} style={{ position: 'absolute', inset: 0 }} />
 
-      <MapCallouts map={map} targets={callouts} />
+      {typeof document !== 'undefined' && (
+        <MapCallouts map={map} targets={callouts} />
+      )}
     </>
   );
 });

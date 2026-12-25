@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { Keyboard, Pressable, TextInput, View } from 'react-native';
 
 import { Icon } from '@/core/components/icon';
@@ -21,7 +21,7 @@ export function SearchField(): React.JSX.Element {
   const theme = useTheme();
   const search = useStationSearchStore((store) => store.search);
 
-  const input = useRef<TextInput>(null);
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
