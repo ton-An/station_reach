@@ -1,8 +1,4 @@
-import {
-  Gesture,
-  type NativeGesture,
-  type PanGesture,
-} from 'react-native-gesture-handler';
+import { Gesture } from 'react-native-gesture-handler';
 import {
   type SharedValue,
   useAnimatedScrollHandler,
@@ -24,8 +20,8 @@ import type { WheelTarget } from './_wheel-drag.types';
 export const SCROLL_EVENT_THROTTLE = 16;
 
 export interface ModalBodyGestures {
-  readonly sheetDrag: PanGesture;
-  readonly scroll: NativeGesture;
+  readonly sheetDrag: ReturnType<typeof Gesture.Pan>;
+  readonly scroll: ReturnType<typeof Gesture.Native>;
   readonly onScroll: ReturnType<typeof useAnimatedScrollHandler>;
   /** Belongs on the view wrapping the scrollable, not on the scrollable. */
   readonly wheelTarget: WheelTarget;

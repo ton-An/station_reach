@@ -1,4 +1,4 @@
-import type { ExpressionSpecification } from 'maplibre-gl';
+import type { LineLayerSpecification } from '@maplibre/maplibre-react-native';
 
 /**
  * Ids, constants and style expressions shared by both `MapView`
@@ -74,7 +74,9 @@ export const ROUTE_LINE_WIDTH = 5;
  * {@link buildRouteFeatures}, into a pixel `lineOffset` that grows with
  * zoom — so routes fanned apart stay visibly apart at every zoom level.
  */
-export const LINE_OFFSET_EXPRESSION: ExpressionSpecification = [
+export const LINE_OFFSET_EXPRESSION: NonNullable<
+  NonNullable<LineLayerSpecification['paint']>['line-offset']
+> = [
   'interpolate',
   ['linear'],
   ['zoom'],
